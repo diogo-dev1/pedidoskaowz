@@ -14,6 +14,7 @@ import { IconPicker } from '@/components/IconPicker';
 import { getIconComponent } from '@/lib/icon-utils';
 import { VisibilidadeLaminasTab } from '@/components/admin/VisibilidadeLaminasTab';
 import { AtributosRecomendacaoTab } from '@/components/admin/AtributosRecomendacaoTab';
+import { CategoriaSeletorCampos } from '@/components/catalogo/CategoriaSeletorCampos';
 
 interface CategoriaVisivel {
   id: string;
@@ -24,6 +25,10 @@ interface CategoriaVisivel {
   ordem: number;
   icone: string;
   categoria_pai_id: string | null;
+  capa_url?: string | null;
+  frase_curta?: string | null;
+  ordem_seletor?: number | null;
+  mostrar_seletor?: boolean | null;
 }
 
 interface BannerCatalogo {
@@ -1235,6 +1240,7 @@ export default function ConfiguracoesCatalogo() {
                           ))}
                       </select>
                     </div>
+                    <CategoriaSeletorCampos cat={cat} onChange={(p) => setCategoriasVisiveis(prev => prev.map(c => c.id === cat.id ? { ...c, ...p } : c))} />
                   </div>
                 );
               })}

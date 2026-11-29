@@ -1,4 +1,4 @@
-import { SeletorCategorias } from '@/components/catalogo/SeletorCategorias';
+import SeletorCategorias, { type CategoriaSeletor } from '@/components/catalogo/SeletorCategorias';
 import { montarCategoriasSeletor } from '@/lib/categoriasSeletor';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -232,6 +232,19 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
   const itensSeletor = useMemo(
     () => montarCategoriasSeletor(categoriasVisiveis, modelos),
     [categoriasVisiveis, modelos],
+  );
+  const categoriasSeletor = useMemo<CategoriaSeletor[]>(
+    () => itensSeletor
+      .filter((it) => it.capa)
+      .map((it) => ({
+        id: it.id,
+        nome: trCat(it.categoria),
+        frase: it.frase ?? '',
+        imagem: it.capa as string,
+        precoMin: it.precoMin ?? 0,
+        qtdModelos: it.qtd,
+      })),
+    [itensSeletor, trCat],
   );
 
   const categoriasVenda = categorias.map(cat => ({
@@ -666,14 +679,6 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
             </div>
           </div>
         )}
-        {/* Topo compacto */}
-        <header className="pt-6 md:pt-10 text-center px-3">
-          <span className="text-accent text-[11px] md:text-xs font-semibold tracking-[0.3em] uppercase">{T.cutelaria}</span>
-          <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight mt-1">
-            KAOWZ <span className="text-accent">{T.catalogo}</span>
-          </h1>
-        </header>
-
         {/* Palco de categorias */}
         <div className="w-full max-w-6xl mx-auto mt-2 mb-6">
           {loading ? (
@@ -682,13 +687,11 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
             </div>
           ) : (
             <SeletorCategorias
-              itens={itensSeletor}
-              rotulo={trCat}
-              preco={(it) => (exibirPrecos && it.precoMin != null && it.precoMinModeloId ? fmtPrice(it.precoMin, it.precoMinModeloId) : null)}
-              onAbrir={(it) => selecionarCategoria(it.categoria)}
-              textoVer={isInternacional && lang === 'en' ? 'See blades' : 'Ver facas'}
-              textoAPartir={isInternacional && lang === 'en' ? 'from' : 'a partir de'}
-              textoModelos={isInternacional && lang === 'en' ? 'models' : 'modelos'}
+              categorias={categoriasSeletor}
+              onAbrir={(c) => { const it = itensSeletor.find((x) => x.id === c.id); if (it) selecionarCategoria(it.categoria); }}
+              titulo={`KAOWZ ${T.catalogo}`}
+              subtitulo={T.heroDesc}
+              rotulo={`${T.cutelaria} · ${categoriasSeletor.length}`}
             />
           )}
         </div>

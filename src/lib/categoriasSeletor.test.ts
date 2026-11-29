@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { test as it, describe } from 'node:test';
+import assert from 'node:assert/strict';
 import { montarCategoriasSeletor, offsetCircular } from './categoriasSeletor';
 
 const cats = [
@@ -15,22 +16,22 @@ const mods = [
 
 describe('montarCategoriasSeletor', () => {
   it('ordena pelo campo do seletor e esconde desligadas', () => {
-    expect(montarCategoriasSeletor(cats, mods).map((c) => c.categoria)).toEqual(['Churrasco', 'Defesa', 'Chef']);
+    assert.deepEqual(montarCategoriasSeletor(cats, mods).map((c) => c.categoria), ['Churrasco', 'Defesa', 'Chef']);
   });
   it('preço "a partir de" é o menor preço incluindo subcategorias', () => {
     const c = montarCategoriasSeletor(cats, mods)[0];
-    expect(c.precoMin).toBe(450);
-    expect(c.qtd).toBe(2);
+    assert.equal(c.precoMin, 450);
+    assert.equal(c.qtd, 2);
   });
   it('sem capa usa a foto da primeira faca', () => {
-    expect(montarCategoriasSeletor(cats, mods)[0].capa).toBe('x.png');
-    expect(montarCategoriasSeletor([{ ...cats[0], capa_url: 'capa.png' }], mods)[0].capa).toBe('capa.png');
+    assert.equal(montarCategoriasSeletor(cats, mods)[0].capa, 'x.png');
+    assert.equal(montarCategoriasSeletor([{ ...cats[0], capa_url: 'capa.png' }], mods)[0].capa, 'capa.png');
   });
 });
 
 describe('offsetCircular', () => {
   it('dá a volta pelo lado mais curto', () => {
-    expect(offsetCircular(6, 0, 7)).toBe(-1);
-    expect(offsetCircular(1, 6, 7)).toBe(2);
+    assert.equal(offsetCircular(6, 0, 7), -1);
+    assert.equal(offsetCircular(1, 6, 7), 2);
   });
 });
