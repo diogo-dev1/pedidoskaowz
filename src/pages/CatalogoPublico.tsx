@@ -1,4 +1,4 @@
-import SeletorCategorias, { type CategoriaSeletor } from '@/components/catalogo/SeletorCategorias';
+import { SeletorCategorias } from '@/components/catalogo/SeletorCategorias';
 import { montarCategoriasSeletor } from '@/lib/categoriasSeletor';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -232,19 +232,6 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
   const itensSeletor = useMemo(
     () => montarCategoriasSeletor(categoriasVisiveis, modelos),
     [categoriasVisiveis, modelos],
-  );
-  const categoriasSeletor = useMemo<CategoriaSeletor[]>(
-    () => itensSeletor
-      .filter((it) => it.capa)
-      .map((it) => ({
-        id: it.id,
-        nome: trCat(it.categoria),
-        frase: it.frase ?? '',
-        imagem: it.capa as string,
-        precoMin: it.precoMin ?? 0,
-        qtdModelos: it.qtd,
-      })),
-    [itensSeletor, trCat],
   );
 
   const categoriasVenda = categorias.map(cat => ({
@@ -647,7 +634,7 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
   // Landing Page
   if (mostrarLanding) {
     return (
-      <div className="min-h-screen bg-zinc-950 overflow-x-hidden max-w-[100vw]">
+      <div className="min-h-screen bg-zinc-900 overflow-x-hidden max-w-[100vw]">
         {/* International selectors */}
         {isInternacional && (showLangSelector || showCurrencySelector) && (
           <div className="w-full bg-black/60 border-b border-white/10">
@@ -679,27 +666,9 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
             </div>
           </div>
         )}
-        {/* Palco de categorias */}
-        <div className="w-full max-w-6xl mx-auto mt-2 mb-6">
-          {loading ? (
-            <div className="h-[62vh] min-h-[380px] max-h-[620px] flex items-center justify-center">
-              <div className="w-[58%] max-w-[300px] aspect-[3/4] rounded-2xl bg-zinc-900 animate-pulse" />
-            </div>
-          ) : (
-            <SeletorCategorias
-              categorias={categoriasSeletor}
-              onAbrir={(c) => { const it = itensSeletor.find((x) => x.id === c.id); if (it) selecionarCategoria(it.categoria); }}
-              titulo={`KAOWZ ${T.catalogo}`}
-              subtitulo={T.heroDesc}
-              rotulo={`${T.cutelaria} · ${categoriasSeletor.length}`}
-            />
-          )}
-        </div>
-
-        <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 pb-16">
           {/* Banner Carousel */}
           {banners.length > 0 && (
-            <div className="relative max-w-5xl mx-auto mb-8 rounded-xl overflow-hidden">
+            <div className="relative max-w-5xl mx-auto mt-3.5 px-3.5"><div className="relative rounded-xl overflow-hidden">
               <div className="relative aspect-[21/9] md:aspect-[3/1]">
                 {banners.map((banner, idx) => (
                   <div
@@ -736,32 +705,29 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
                 </div>
               )}
             </div>
+            </div>
           )}
 
-          {/* Todas as categorias — lista compacta */}
-          <div className="max-w-3xl mx-auto mb-8">
-            <p className="text-zinc-500 text-[11px] tracking-[0.25em] uppercase mb-2 px-1">{T.categorias}</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-              {categoriasVenda.map((cat, idx) => {
-                const Icon = cat.icon;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => cat.especial === 'push-dagger' ? navigate(isInternacional ? '/push-dagger-kaowz?intl=1' : '/push-dagger-kaowz') : selecionarCategoria(cat.categoria)}
-                    className="flex items-center gap-2 h-11 px-3 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-accent text-left transition-colors"
-                  >
-                    <Icon className="h-4 w-4 text-accent shrink-0" />
-                    <span className="text-white text-xs font-semibold truncate flex-1">{trCat(cat.subtitulo)}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
+        {/* Seletor de categorias */}
+        <div className="w-full max-w-[760px] mx-auto mt-1.5">
+          {loading ? (
+            <div className="w-full animate-pulse" style={{ height: 560, background: 'radial-gradient(90% 70% at 50% 45%, #3a3a40 0%, #27272a 50%, #18181b 100%)' }} />
+          ) : (
+            <SeletorCategorias
+              itens={itensSeletor}
+              rotulo={trCat}
+              onAbrir={(it) => (/push.?dagger/i.test(it.categoria) ? navigate(isInternacional ? '/push-dagger-kaowz?intl=1' : '/push-dagger-kaowz') : selecionarCategoria(it.categoria))}
+              onVerTodas={verTudo}
+              {...(isInternacional && lang === 'en' ? { textoKicker: 'HANDCRAFTED CUTLERY', textoTitulo: 'CATALOG', textoVerTodas: 'See all blades', textoVerModelos: 'See models →', textoLinha: 'KAOWZ LINE' } : {})}
+            />
+          )}
+        </div>
+
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 pb-16">
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
+          <div className="max-w-[460px] mx-auto px-4 mt-2.5">
+          <div className="flex flex-row gap-3 justify-center">
             <Button
               onClick={verTudo}
               className="flex-1 bg-accent hover:bg-accent/90 text-white font-bold h-12 text-sm md:text-base rounded-xl shadow-[0_0_30px_rgba(251,146,60,0.3)] hover:shadow-[0_0_40px_rgba(251,146,60,0.5)] transition-all"
@@ -780,7 +746,7 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
           </div>
 
           {/* Monte seu Kit */}
-          <div className="flex justify-center max-w-lg mx-auto mt-3">
+          <div className="flex justify-center mt-3">
             <Button
               onClick={() => navigate(kitRoute)}
               variant="outline"
@@ -792,7 +758,7 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
           </div>
 
           {!isInternacional && (
-            <div className="flex justify-center max-w-lg mx-auto mt-3">
+            <div className="flex justify-center mt-3">
               <Button
                 onClick={() => navigate('/ofertas')}
                 variant="outline"
@@ -803,6 +769,7 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
               </Button>
             </div>
           )}
+          </div>
 
           {/* WhatsApp CTA */}
           <div className="text-center mt-10 pt-8 border-t border-zinc-800/50">

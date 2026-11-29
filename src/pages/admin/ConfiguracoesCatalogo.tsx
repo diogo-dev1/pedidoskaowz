@@ -14,7 +14,7 @@ import { IconPicker } from '@/components/IconPicker';
 import { getIconComponent } from '@/lib/icon-utils';
 import { VisibilidadeLaminasTab } from '@/components/admin/VisibilidadeLaminasTab';
 import { AtributosRecomendacaoTab } from '@/components/admin/AtributosRecomendacaoTab';
-import { CategoriaSeletorCampos } from '@/components/catalogo/CategoriaSeletorCampos';
+import { SeletorPaginaInicialAdmin } from '@/components/catalogo/SeletorPaginaInicialAdmin';
 
 interface CategoriaVisivel {
   id: string;
@@ -984,6 +984,10 @@ export default function ConfiguracoesCatalogo() {
 
         {/* Aba Categorias */}
         <TabsContent value="categorias" className="space-y-3 mt-4">
+          <SeletorPaginaInicialAdmin
+            categorias={categoriasVisiveis}
+            onAtualizar={(id, p) => setCategoriasVisiveis(prev => prev.map(c => c.id === id ? { ...c, ...p } : c))}
+          />
           {/* Criar nova categoria */}
           {/* Compartilhar múltiplas categorias */}
           <Card>
@@ -1240,7 +1244,6 @@ export default function ConfiguracoesCatalogo() {
                           ))}
                       </select>
                     </div>
-                    <CategoriaSeletorCampos cat={cat} onChange={(p) => setCategoriasVisiveis(prev => prev.map(c => c.id === cat.id ? { ...c, ...p } : c))} />
                   </div>
                 );
               })}
