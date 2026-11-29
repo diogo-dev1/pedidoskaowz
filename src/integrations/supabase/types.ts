@@ -913,37 +913,49 @@ export type Database = {
       }
       categorias_catalogo_visiveis: {
         Row: {
+          capa_url: string | null
           categoria: string
           categoria_pai_id: string | null
           created_at: string
+          frase_curta: string | null
           icone: string
           id: string
+          mostrar_seletor: boolean
           nome_en: string | null
           ordem: number
+          ordem_seletor: number | null
           visivel: boolean
           visivel_kit: boolean
           visivel_todas: boolean
         }
         Insert: {
+          capa_url?: string | null
           categoria: string
           categoria_pai_id?: string | null
           created_at?: string
+          frase_curta?: string | null
           icone?: string
           id?: string
+          mostrar_seletor?: boolean
           nome_en?: string | null
           ordem?: number
+          ordem_seletor?: number | null
           visivel?: boolean
           visivel_kit?: boolean
           visivel_todas?: boolean
         }
         Update: {
+          capa_url?: string | null
           categoria?: string
           categoria_pai_id?: string | null
           created_at?: string
+          frase_curta?: string | null
           icone?: string
           id?: string
+          mostrar_seletor?: boolean
           nome_en?: string | null
           ordem?: number
+          ordem_seletor?: number | null
           visivel?: boolean
           visivel_kit?: boolean
           visivel_todas?: boolean

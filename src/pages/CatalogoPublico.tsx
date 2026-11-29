@@ -1,3 +1,5 @@
+import { SeletorCategorias } from '@/components/catalogo/SeletorCategorias';
+import { montarCategoriasSeletor } from '@/lib/categoriasSeletor';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Input } from '@/components/ui/input';
@@ -101,6 +103,10 @@ interface CategoriaVisivel {
   ordem: number;
   icone: string;
   categoria_pai_id: string | null;
+  capa_url?: string | null;
+  frase_curta?: string | null;
+  ordem_seletor?: number | null;
+  mostrar_seletor?: boolean | null;
 }
 
 const SELECAO_STORAGE_KEY = 'catalogo_modelos_selecionados';
@@ -222,6 +228,11 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
       setFaixaTamanho(v as [number, number]);
     }, 200);
   }, []);
+
+  const itensSeletor = useMemo(
+    () => montarCategoriasSeletor(categoriasVisiveis, modelos),
+    [categoriasVisiveis, modelos],
+  );
 
   const categoriasVenda = categorias.map(cat => ({
     subtitulo: cat.categoria,
@@ -655,29 +666,32 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
             </div>
           </div>
         )}
-        {/* Hero Header */}
-        <header className="relative py-10 md:py-16 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-accent/10 via-transparent to-transparent" />
-          <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 text-center relative z-10">
-            <div className="inline-block mb-3">
-              <span className="text-accent text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">{T.cutelaria}</span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-black text-white mb-3 tracking-tight leading-tight">
-              KAOWZ <span className="text-accent">{T.catalogo}</span>
-            </h1>
-            <p className="text-zinc-400 text-sm md:text-lg max-w-md mx-auto">
-              {T.heroDesc}
-            </p>
-
-            {/* Banner Garantia Vitalícia - Discreto mas visível */}
-            <div className="mt-6 inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-4 py-2">
-              <span className="text-emerald-400 text-lg">🛡️</span>
-              <span className="text-emerald-400 text-xs md:text-sm font-medium tracking-wide">
-                {T.garantia}
-              </span>
-            </div>
-          </div>
+        {/* Topo compacto */}
+        <header className="pt-6 md:pt-10 text-center px-3">
+          <span className="text-accent text-[11px] md:text-xs font-semibold tracking-[0.3em] uppercase">{T.cutelaria}</span>
+          <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight mt-1">
+            KAOWZ <span className="text-accent">{T.catalogo}</span>
+          </h1>
         </header>
+
+        {/* Palco de categorias */}
+        <div className="w-full max-w-6xl mx-auto mt-2 mb-6">
+          {loading ? (
+            <div className="h-[62vh] min-h-[380px] max-h-[620px] flex items-center justify-center">
+              <div className="w-[58%] max-w-[300px] aspect-[3/4] rounded-2xl bg-zinc-900 animate-pulse" />
+            </div>
+          ) : (
+            <SeletorCategorias
+              itens={itensSeletor}
+              rotulo={trCat}
+              preco={(it) => (exibirPrecos && it.precoMin != null && it.precoMinModeloId ? fmtPrice(it.precoMin, it.precoMinModeloId) : null)}
+              onAbrir={(it) => selecionarCategoria(it.categoria)}
+              textoVer={isInternacional && lang === 'en' ? 'See blades' : 'Ver facas'}
+              textoAPartir={isInternacional && lang === 'en' ? 'from' : 'a partir de'}
+              textoModelos={isInternacional && lang === 'en' ? 'models' : 'modelos'}
+            />
+          )}
+        </div>
 
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 pb-16">
           {/* Banner Carousel */}
@@ -721,30 +735,26 @@ export default function CatalogoPublico({ isInternacional = false }: CatalogoPub
             </div>
           )}
 
-          {/* Grid de Categorias */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 max-w-5xl mx-auto mb-10">
-            {categoriasVenda.map((cat, idx) => {
-              const Icon = cat.icon;
-              return (
-                <div
-                  key={idx}
-                  className="group cursor-pointer"
-                  onClick={() => cat.especial === 'push-dagger' ? navigate(isInternacional ? '/push-dagger-kaowz?intl=1' : '/push-dagger-kaowz') : selecionarCategoria(cat.categoria)}
-                >
-                  <div className="relative bg-zinc-900 border border-zinc-800 hover:border-accent rounded-xl p-5 md:p-6 transition-all duration-300 text-center group-hover:bg-zinc-800 group-hover:shadow-[0_0_30px_rgba(251,146,60,0.15)] group-hover:-translate-y-1">
-                    <div className="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                      <Icon className="h-6 w-6 md:h-7 md:w-7 text-accent" />
-                    </div>
-                    <h3 className="text-white font-bold text-xs md:text-sm tracking-wide">
-                      {trCat(cat.subtitulo)}
-                    </h3>
-                    <div className="mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ArrowRight className="h-4 w-4 text-accent mx-auto" />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          {/* Todas as categorias — lista compacta */}
+          <div className="max-w-3xl mx-auto mb-8">
+            <p className="text-zinc-500 text-[11px] tracking-[0.25em] uppercase mb-2 px-1">{T.categorias}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+              {categoriasVenda.map((cat, idx) => {
+                const Icon = cat.icon;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => cat.especial === 'push-dagger' ? navigate(isInternacional ? '/push-dagger-kaowz?intl=1' : '/push-dagger-kaowz') : selecionarCategoria(cat.categoria)}
+                    className="flex items-center gap-2 h-11 px-3 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-accent text-left transition-colors"
+                  >
+                    <Icon className="h-4 w-4 text-accent shrink-0" />
+                    <span className="text-white text-xs font-semibold truncate flex-1">{trCat(cat.subtitulo)}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" />
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* CTAs */}
