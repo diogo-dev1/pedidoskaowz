@@ -106,17 +106,17 @@ export default function SeletorCategorias({ categorias, onAbrir, rotulo, titulo 
   const trans = arrastando ? 'none' : `transform ${DUR}ms ${EASE}, opacity ${DUR}ms ${EASE}, filter ${DUR}ms ${EASE}`;
 
   return (
-    <section className="relative w-full overflow-hidden bg-background text-foreground select-none">
+    <section className="relative w-full overflow-hidden bg-zinc-950 text-white select-none">
       {/* Topo */}
       <div
         className="relative z-10 mx-auto max-w-3xl px-4 pt-8 sm:pt-12 text-center"
         style={{ opacity: montado ? 1 : 0, transform: montado ? 'none' : 'translateY(12px)', transition: `all 600ms ${EASE}` }}
       >
-        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400">
           {rotulo ?? `Coleção Kaowz · ${n} categorias`}
         </p>
         <h1 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight">{titulo}</h1>
-        <p className="mt-2 text-sm sm:text-base text-muted-foreground">{subtitulo}</p>
+        <p className="mt-2 text-sm sm:text-base text-zinc-400">{subtitulo}</p>
       </div>
 
       {/* Palco */}
@@ -128,7 +128,7 @@ export default function SeletorCategorias({ categorias, onAbrir, rotulo, titulo 
             <span
               key={`bg-${c.id}`}
               aria-hidden
-              className="pointer-events-none absolute left-1/2 top-[42%] whitespace-nowrap font-black uppercase leading-none text-foreground/[0.05]"
+              className="pointer-events-none absolute left-1/2 top-[42%] whitespace-nowrap font-black uppercase leading-none text-white/[0.05]"
               style={{
                 fontSize: 'clamp(4rem, 22vw, 18rem)',
                 opacity: on && montado ? 1 : 0,
@@ -177,7 +177,7 @@ export default function SeletorCategorias({ categorias, onAbrir, rotulo, titulo 
                 }}
               >
                 <div
-                  className="relative overflow-hidden rounded-3xl border border-border/60 bg-card shadow-xl transition-transform duration-300 group-hover:-translate-y-1"
+                  className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 shadow-xl transition-transform duration-300 group-hover:-translate-y-1"
                   style={{ transitionTimingFunction: EASE }}
                 >
                   <div className="aspect-[4/5] w-full">
@@ -203,8 +203,8 @@ export default function SeletorCategorias({ categorias, onAbrir, rotulo, titulo 
         </div>
 
         {/* Setas desktop */}
-        <button type="button" aria-label="Anterior" onClick={() => ir(-1)} className="absolute left-4 top-1/2 z-[200] hidden -translate-y-1/2 rounded-full border border-border bg-background/70 p-3 backdrop-blur md:block">←</button>
-        <button type="button" aria-label="Próxima" onClick={() => ir(1)} className="absolute right-4 top-1/2 z-[200] hidden -translate-y-1/2 rounded-full border border-border bg-background/70 p-3 backdrop-blur md:block">→</button>
+        <button type="button" aria-label="Anterior" onClick={() => ir(-1)} className="absolute left-4 top-1/2 z-[200] hidden -translate-y-1/2 rounded-full border border-zinc-700 bg-zinc-950/70 text-white p-3 backdrop-blur md:block">←</button>
+        <button type="button" aria-label="Próxima" onClick={() => ir(1)} className="absolute right-4 top-1/2 z-[200] hidden -translate-y-1/2 rounded-full border border-zinc-700 bg-zinc-950/70 text-white p-3 backdrop-blur md:block">→</button>
       </div>
 
       {/* Bolinhas */}
@@ -215,7 +215,7 @@ export default function SeletorCategorias({ categorias, onAbrir, rotulo, titulo 
             type="button"
             aria-label={`Ir para ${c.nome}`}
             onClick={() => ir(i - ativo)}
-            className="h-1.5 rounded-full bg-foreground/25"
+            className="h-1.5 rounded-full bg-white/25"
             style={{ width: i === ativo ? 28 : 6, backgroundColor: i === ativo ? 'hsl(var(--primary))' : undefined, transition: `width 400ms ${EASE}, background-color 400ms ${EASE}` }}
           />
         ))}
@@ -226,11 +226,11 @@ export default function SeletorCategorias({ categorias, onAbrir, rotulo, titulo 
         {[
           <div key="a">
             <p className="text-4xl sm:text-5xl font-black tabular-nums leading-none">{String(ativo + 1).padStart(2, '0')}</p>
-            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">{atual.nome}</p>
+            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-zinc-400">{atual.nome}</p>
           </div>,
-          <p key="b" className="text-sm leading-relaxed text-muted-foreground line-clamp-2">{atual.frase}</p>,
+          <p key="b" className="text-sm leading-relaxed text-zinc-400 line-clamp-2">{atual.frase}</p>,
           <div key="c" className="sm:text-right">
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground">a partir de</p>
+            <p className="text-[11px] uppercase tracking-wider text-zinc-400">a partir de</p>
             <p className="text-2xl sm:text-3xl font-bold tabular-nums">{brl(atual.precoMin)}</p>
           </div>,
         ].map((el, k) => (
