@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import { FotoTroca } from './FotoTroca';
 
 /**
  * Barra de montagem ("monte seu lanche"): sempre fixa no topo do configurador.
@@ -6,12 +7,10 @@ import { Plus } from 'lucide-react';
  * Direita, na mesma linha: o total. No PC, o botão de compra fica junto.
  *
  * Só apresentação — estado, preços e fotos vêm do ConfiguradorKit.
- * Estilos no bloco "Barra de montagem" do css de src/pages/ConfiguradorKit.tsx (escopo .ck-root).
+ * Estilos no bloco "Barra de montagem" de src/components/push-dagger/estilos.ts (escopo .ck-root).
  */
 
 export interface ItemMontagem {
-  /** Muda quando a foto muda — remonta a imagem para o fade de troca. */
-  chave: string;
   imagem: string;
   /** Ex.: "Standard" */
   nome: string;
@@ -62,7 +61,8 @@ export function BarraMontagem({
               onClick={() => onVerItem(i)}
               aria-label={`Ver opções da ${kit ? `unidade ${i + 1}, ` : ''}${item.nome}`}
             >
-              <img key={item.chave} src={item.imagem} alt="" className="ck-swap" />
+              {/* Crossfade: a miniatura anterior fica embaixo até a nova aparecer (nunca pisca vazio) */}
+              <FotoTroca src={item.imagem} alt="" />
               {kit && <span className="build-item-tag">{item.nome}</span>}
             </button>
           ))}
@@ -86,7 +86,7 @@ export function BarraMontagem({
         {/* ── Direita, na mesma linha: o valor ── */}
         <div className="build-price" aria-live="polite">
           {totalAntigoTexto && <span className="build-old">{totalAntigoTexto}</span>}
-          <span key={totalValor} className="build-total ck-pop">{totalTexto}</span>
+          <span key={totalValor} className="build-total ck-preco">{totalTexto}</span>
           {kit && <span className="build-qty">{itens.length} unidades</span>}
         </div>
 
