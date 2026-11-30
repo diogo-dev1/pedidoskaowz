@@ -49,6 +49,12 @@ export function dataPorExtenso(ymd: string) {
   return `${dia.replace('-feira', '')}, ${ymd.split('-').reverse().join('/')}`;
 }
 
+/** Foto principal da Push Dagger: a configuração inicial do configurador (Standard · Sandvik · G10 · Stone Washed). */
+export function fotoPrincipal(config: KitConfig): string {
+  const v = config.versions.standard;
+  return v.imagesByConfig?.standard.sandvik.g10.sw || v.imagesBySize.standard.sw;
+}
+
 /** Menor preço da versão Metálica por tamanho. Non Metallic e Blue (treino) ficam fora para o "a partir de" não enganar. */
 export function precosMetalica(config: KitConfig): Record<SizeKey, number> {
   return Object.fromEntries(SIZE_LIST.map((t) => [t.key, precoMinimoMetalica(config, t.key)])) as Record<SizeKey, number>;

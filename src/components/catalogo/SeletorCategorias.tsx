@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { BOTAO_COMPACTO, BOTAO_PRIMARIO, FaixaCard } from '@/components/catalogo/estilo';
+import { ImagemSuave } from '@/components/catalogo/ImagemSuave';
 import type { CategoriaSeletorItem } from '@/lib/categoriasSeletor';
 
 /**
  * Seletor de categorias (coverflow) — versão aprovada pelo Diogo em 29/11/2026.
+ * Layout (cards 3:4, ordem dos blocos, fundo) ajustado a pedido em 29/11/2026.
  * NÃO alterar tempos, curvas, tamanhos nem cores sem pedido explícito.
  */
 interface Props {
@@ -10,8 +13,7 @@ interface Props {
   rotulo: (cat: string) => string;
   onAbrir: (item: CategoriaSeletorItem) => void;
   onVerTodas: () => void;
-  textoKicker?: string;      // "CUTELARIA ARTESANAL"
-  textoTitulo?: string;      // "CATÁLOGO"
+  textoChamada?: string;     // "ESCOLHA SUA LINHA"
   textoVerTodas?: string;    // "Ver todas as lâminas"
   textoVerModelos?: string;  // "Ver modelos →"
   textoLinha?: string;       // "LINHA KAOWZ"
@@ -19,10 +21,12 @@ interface Props {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const mod = (n: number, m: number) => ((n % m) + m) % m;
+/** Largura do card: 65% da tela no celular (máx. 300px); 320px no desktop. */
+const larguraCard = (tela: number) => (tela >= 768 ? 320 : Math.min(tela * 0.65, 300));
 
 export function SeletorCategorias({
   itens, rotulo, onAbrir, onVerTodas,
-  textoKicker = 'CUTELARIA ARTESANAL', textoTitulo = 'CATÁLOGO',
+  textoChamada = 'ESCOLHA SUA LINHA',
   textoVerTodas = 'Ver todas as lâminas', textoVerModelos = 'Ver modelos →', textoLinha = 'LINHA KAOWZ',
 }: Props) {
   const total = itens.length;
@@ -32,7 +36,8 @@ export function SeletorCategorias({
   const alvo = useRef(0);
   const raf = useRef<number | null>(null);
   const [, setTick] = useState(0); // força render a cada quadro
-  const [largura, setLargura] = useState(360);
+  const [tela, setTela] = useState(() => (typeof window === 'undefined' ? 390 : document.documentElement.clientWidth));
+  const [largura, setLargura] = useState(360); // largura do palco
   const [mostrado, setMostrado] = useState(0); // índice exibido no rodapé/fundo
   const [saindo, setSaindo] = useState(false);
   const arrasto = useRef<{ x0: number; p0: number; lx: number; lt: number; vel: number; moveu: boolean } | null>(null);
@@ -64,13 +69,17 @@ export function SeletorCategorias({
   };
 
   useEffect(() => {
-    const el = raiz.current;
+    const el = palco.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setLargura(el.clientWidth));
+    const medir = () => { setTela(document.documentElement.clientWidth); setLargura(el.clientWidth); };
+    const ro = new ResizeObserver(medir);
     ro.observe(el);
-    setLargura(el.clientWidth);
-    return () => { ro.disconnect(); if (raf.current) cancelAnimationFrame(raf.current); };
-  }, []);
+    window.addEventListener('resize', medir);
+    medir();
+    return () => { ro.disconnect(); window.removeEventListener('resize', medir); };
+  }, [total]);
+
+  useEffect(() => () => { if (raf.current) cancelAnimationFrame(raf.current); }, []);
 
   // troca suave do rodapé e da palavra de fundo
   const ativo = total ? mod(Math.round(pos.current), total) : 0;
@@ -91,18 +100,26 @@ export function SeletorCategorias({
 
   if (!total) return null;
 
-  const espaco = Math.min(175, largura * 0.34);
+  const desktop = tela >= 768;
+  const card = larguraCard(tela);
+  // espaçamento proporcional ao card: um vizinho por lado no celular, mais profundidade no desktop
+  const espaco = card * (desktop ? 0.65 : 0.92);
+  const alturaCard = card * (4 / 3) + 46; // foto 3:4 + faixa do nome
 
   const onDown = (e: React.PointerEvent) => {
     moveu.current = false;
     arrasto.current = { x0: e.clientX, p0: pos.current, lx: e.clientX, lt: performance.now(), vel: 0, moveu: false };
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onMove = (e: React.PointerEvent) => {
     const a = arrasto.current;
     if (!a) return;
     const dx = e.clientX - a.x0;
-    if (Math.abs(dx) > 4) { a.moveu = true; moveu.current = true; }
+    if (!a.moveu) {
+      if (Math.abs(dx) <= 4) return;
+      // só captura quando vira arraste; capturar no toque desviaria o clique do card
+      a.moveu = true; moveu.current = true;
+      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    }
     const agora = performance.now();
     a.vel = (e.clientX - a.lx) / Math.max(1, agora - a.lt);
     a.lx = e.clientX; a.lt = agora;
@@ -112,12 +129,14 @@ export function SeletorCategorias({
   const onUp = () => {
     const a = arrasto.current;
     arrasto.current = null;
-    if (!a) return;
+    if (!a || !a.moveu) return;
     ir(Math.round(pos.current - a.vel * 2.2));
     setTimeout(() => { moveu.current = false; }, 0);
   };
+  const onLeave = () => { if (arrasto.current && !arrasto.current.moveu) arrasto.current = null; };
 
   const atual = itens[mostrado] ?? itens[0];
+  const palavra = rotulo(atual.categoria).toUpperCase();
 
   return (
     <section
@@ -130,28 +149,24 @@ export function SeletorCategorias({
         if (e.key === 'ArrowLeft') { e.preventDefault(); ir(Math.round(alvo.current) - 1); }
         if (e.key === 'Enter') onAbrir(itens[ativo]);
       }}
-      className="relative w-full select-none overflow-hidden text-zinc-100 focus-visible:outline-none"
-      style={{ height: 560, touchAction: 'pan-y', background: 'radial-gradient(90% 70% at 50% 45%, #3a3a40 0%, #27272a 50%, #18181b 100%)' }}
+      className="relative flex w-full select-none flex-col items-center text-zinc-100 rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      style={{ touchAction: 'pan-y' }}
     >
-      {/* Título + botão */}
-      <div className="absolute inset-x-0 top-[18px] z-[4] text-center">
-        <div className="text-[11px] font-semibold tracking-[0.3em] text-[#f97316]">{textoKicker}</div>
-        <div className="mt-1 font-bebas text-[40px] leading-none">KAOWZ <span className="text-[#f97316]">{textoTitulo}</span></div>
-        <button type="button" onClick={onVerTodas}
-          className="mt-2.5 rounded-full bg-[#f97316] px-3.5 py-[7px] text-xs font-semibold text-[#111] active:scale-[0.97] transition-transform">
-          {textoVerTodas}
-        </button>
-      </div>
+      <h1 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-zinc-400">{textoChamada}</h1>
 
-      {/* Palavra gigante de fundo */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[150px] whitespace-nowrap text-center font-bebas text-[170px] leading-none text-white"
-        style={{ opacity: saindo ? 0 : 0.07, transition: 'opacity .35s' }}>
-        {rotulo(atual.categoria).toUpperCase()}
+      {/* No celular o palco vai até as bordas da tela */}
+      <div className="relative -mx-3.5 mt-3 self-stretch md:mx-0 md:mt-2">
+      <div className="relative overflow-hidden"
+        style={desktop ? { maskImage: 'linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent)' } : undefined}>
+      {/* Palavra gigante de fundo: encolhe conforme o nome para nunca cortar */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 whitespace-nowrap text-center font-bebas leading-none text-white"
+        style={{ opacity: saindo ? 0 : 0.07, transition: 'opacity .35s', fontSize: `clamp(32px, ${(largura * 0.94) / (palavra.length * 0.45)}px, 170px)` }}>
+        {palavra}
       </div>
 
       {/* Palco */}
-      <div ref={palco} className="absolute inset-x-0 top-[150px] h-[310px]" style={{ perspective: '1200px' }}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <div ref={palco} className="relative w-full" style={{ perspective: '1200px', height: alturaCard }}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave}>
         {itens.map((item, i) => {
           let o = i - pos.current;
           o = mod(o + total / 2, total) - total / 2;
@@ -164,8 +179,11 @@ export function SeletorCategorias({
             <div key={item.id} role="button" tabIndex={central ? 0 : -1}
               aria-label={central ? `${textoVerModelos} ${rotulo(item.categoria)}` : rotulo(item.categoria)}
               onClick={() => { if (moveu.current) return; if (mod(Math.round(pos.current), total) === i) onAbrir(item); else ir(maisProximo(i)); }}
-              className="absolute left-1/2 top-0 -ml-[105px] w-[210px] cursor-pointer overflow-hidden rounded-[10px] border border-[#3f3f46] bg-[#27272a]"
+              className="absolute left-1/2 top-0 cursor-pointer overflow-hidden rounded-[10px] border border-zinc-700 bg-zinc-800 [transition:scale_150ms_cubic-bezier(0.23,1,0.32,1)] active:[scale:0.98] motion-reduce:active:[scale:1]"
               style={{
+                width: card,
+                height: alturaCard,
+                marginLeft: -card / 2,
                 transform: `translateX(${x}px) translateZ(${-a * 70}px) rotateY(${ry}deg) scale(${escala})`,
                 opacity: a > 2.6 ? 0 : Math.max(0, 1 - a * 0.33),
                 filter: reduzir ? undefined : `blur(${Math.min(a * 1.2, 3)}px) brightness(${1 - Math.min(a, 1.5) * 0.22})`,
@@ -173,14 +191,13 @@ export function SeletorCategorias({
                 boxShadow: '0 24px 40px -22px rgba(0,0,0,.7)',
                 willChange: 'transform, opacity, filter',
               }}>
-              {/* faixa laranja só em cima */}
-              <span aria-hidden className="absolute inset-x-0 top-0 z-[2] h-[3px]" style={{ background: 'linear-gradient(90deg, transparent, rgba(249,115,22,.5), #f97316)' }} />
-              <div className="h-[210px] bg-[#3f3f46]">
+              <FaixaCard />
+              <div className="aspect-[3/4] w-full bg-zinc-700">
                 {item.capa ? (
-                  <img src={item.capa} alt="" draggable={false} decoding="async" loading={a <= 1.5 ? 'eager' : 'lazy'}
+                  <ImagemSuave src={item.capa} alt="" draggable={false} decoding="async" loading={a <= 1.5 ? 'eager' : 'lazy'}
                     className="pointer-events-none block h-full w-full object-cover" />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center font-bebas text-[58px] text-[#f97316]"
+                  <div className="flex h-full w-full items-center justify-center font-bebas text-[58px] text-accent"
                     style={{ background: 'linear-gradient(160deg, #3f3f46, #27272a)' }}>
                     {rotulo(item.categoria).slice(0, 2).toUpperCase()}
                   </div>
@@ -188,41 +205,50 @@ export function SeletorCategorias({
               </div>
               <div className="flex items-center justify-between gap-2 px-3 pb-3 pt-2.5">
                 <span className="truncate text-[15px] font-semibold text-white">{rotulo(item.categoria)}</span>
-                <span className="whitespace-nowrap text-[11px] text-[#f97316]" style={{ opacity: central ? 1 : 0, transition: 'opacity .3s' }}>{textoVerModelos}</span>
+                <span className="whitespace-nowrap text-[11px] text-accent" style={{ opacity: central ? 1 : 0, transition: 'opacity .3s' }}>{textoVerModelos}</span>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Setas */}
+      </div>
+      {/* Setas (só no desktop) */}
       {total > 1 && (
         <>
           <button type="button" aria-label="Anterior" onClick={() => ir(Math.round(alvo.current) - 1)}
-            className="absolute left-3 top-[268px] z-[6] flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[#52525b] bg-[rgba(39,39,42,.7)] text-base text-zinc-200">‹</button>
+            className="absolute left-14 top-1/2 z-[6] hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-zinc-600 bg-zinc-800/80 text-lg text-zinc-200 md:flex">‹</button>
           <button type="button" aria-label="Próxima" onClick={() => ir(Math.round(alvo.current) + 1)}
-            className="absolute right-3 top-[268px] z-[6] flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[#52525b] bg-[rgba(39,39,42,.7)] text-base text-zinc-200">›</button>
+            className="absolute right-14 top-1/2 z-[6] hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-zinc-600 bg-zinc-800/80 text-lg text-zinc-200 md:flex">›</button>
         </>
       )}
+      </div>
 
       {/* Bolinhas */}
-      <div className="absolute inset-x-0 top-[470px] z-[5] flex justify-center gap-1.5">
+      <div className="mt-1 flex justify-center">
         {itens.map((it, i) => (
-          <button key={it.id} type="button" aria-label={rotulo(it.categoria)} onClick={() => ir(maisProximo(i))}
-            className="h-1 rounded-full"
-            style={{ width: i === ativo ? 20 : 4, background: i === ativo ? '#f97316' : '#71717a', transition: 'all .35s cubic-bezier(.22,1,.36,1)' }} />
+          <button key={it.id} type="button" aria-label={rotulo(it.categoria)} aria-current={i === ativo} onClick={() => ir(maisProximo(i))}
+            className="flex h-6 min-w-[16px] items-center justify-center rounded-full px-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span className="h-1 rounded-full"
+              style={{ width: i === ativo ? 20 : 4, background: i === ativo ? 'hsl(var(--accent))' : '#71717a', transition: 'width .25s cubic-bezier(.22,1,.36,1), background .25s ease-out' }} />
+          </button>
         ))}
       </div>
 
-      {/* Rodapé: número + categoria + frase (sem preço) */}
-      <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-3.5 px-5 pb-3.5 pt-3"
+      {/* Número + categoria + frase (sem preço) */}
+      <div className="mt-2 flex min-h-[44px] items-center md:mt-0 justify-center gap-3.5 px-2"
         style={{ opacity: saindo ? 0 : 1, transform: saindo ? 'translateY(6px)' : 'none', transition: 'opacity .25s, transform .35s cubic-bezier(.22,1,.36,1)' }}>
-        <div className="font-bebas text-[36px] leading-[.9] text-[#f97316]">{pad(mostrado + 1)}</div>
-        <div className="min-w-0 border-l border-[#52525b] pl-3.5">
-          <div className="text-[10px] tracking-[0.2em] text-zinc-400">{rotulo(atual.categoria).toUpperCase()} · {textoLinha}</div>
+        <div className="font-bebas text-[36px] leading-[.9] text-accent">{pad(mostrado + 1)}</div>
+        <div className="min-w-0 border-l border-zinc-600 pl-3.5">
+          <div className="text-[11px] tracking-[0.2em] text-zinc-400">{rotulo(atual.categoria).toUpperCase()} · {textoLinha}</div>
           {atual.frase && <div className="mt-[3px] text-[13px] leading-[1.35] text-zinc-200">{atual.frase}</div>}
         </div>
       </div>
+
+      <button type="button" onClick={onVerTodas}
+        className={`${BOTAO_COMPACTO} ${BOTAO_PRIMARIO} mt-3 px-6 md:mt-1`}>
+        {textoVerTodas}
+      </button>
     </section>
   );
 }

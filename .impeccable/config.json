@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T22:44:01.653Z",
+        "reason": "user pinned it: brief for /push-dagger-kaowz says 'títulos em Bebas Neue, textos em Inter', matching the public catalog (tailwind font-sans = Inter)"
+      }
+    ]
+  }
+}
