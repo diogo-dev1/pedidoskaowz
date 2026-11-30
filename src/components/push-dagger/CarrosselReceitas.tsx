@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
  *
  * Rolagem nativa com scroll-snap (a física do navegador, sem gesto em JS).
  * Toque num card lateral → ele vem para a frente. Toque no da frente → escolhe a receita.
- * Estilos no bloco "Carrossel de receitas" do css de src/pages/ConfiguradorKit.tsx (escopo .ck-root).
+ * Estilos no bloco "Carrossel de receitas" de src/components/push-dagger/estilos.ts (escopo .ck-root).
  */
 
 export interface ItemReceita {
@@ -102,7 +102,7 @@ export function CarrosselReceitas({ itens, onEscolher }: Props) {
               key={item.id}
               ref={(el) => { cardsRef.current[i] = el; }}
               type="button"
-              className={`carousel-card ${naFrente ? 'is-front' : ''} ${item.ativa ? 'is-active' : ''}`}
+              className={`ck-card carousel-card ${naFrente ? 'is-front' : ''} ${item.ativa ? 'is-active' : ''}`}
               aria-label={`${item.titulo}, ${item.preco}${naFrente ? ' — escolher' : ''}`}
               aria-pressed={item.ativa}
               onClick={() => aoTocar(i)}

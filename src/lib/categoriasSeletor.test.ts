@@ -1,6 +1,6 @@
 import { test as it, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { montarCategoriasSeletor, offsetCircular } from './categoriasSeletor';
+import { incluirPushDaggers, montarCategoriasSeletor, offsetCircular } from './categoriasSeletor';
 
 const cats = [
   { id: 'a', categoria: 'Churrasco', visivel: true, ordem: 2, categoria_pai_id: null, ordem_seletor: 1 },
@@ -33,5 +33,26 @@ describe('offsetCircular', () => {
   it('dá a volta pelo lado mais curto', () => {
     assert.equal(offsetCircular(6, 0, 7), -1);
     assert.equal(offsetCircular(1, 6, 7), 2);
+  });
+});
+
+describe('incluirPushDaggers', () => {
+  const itens = montarCategoriasSeletor(cats, mods);
+
+  it('entra logo depois de "Defesa", com a capa do configurador', () => {
+    const r = incluirPushDaggers(itens, 'pd.png');
+    assert.deepEqual(r.map((c) => c.categoria), ['Churrasco', 'Defesa', 'Push Daggers', 'Chef']);
+    assert.equal(r[2].capa, 'pd.png');
+  });
+  it('não depende dos modelos do catálogo (as Push Daggers ficam fora da grade)', () => {
+    assert.equal(incluirPushDaggers(montarCategoriasSeletor(cats, []), null).length, 1);
+  });
+  it('sem "Defesa" no seletor, entra no início', () => {
+    const r = incluirPushDaggers(itens.filter((c) => c.categoria !== 'Defesa'), null);
+    assert.equal(r[0].categoria, 'Push Daggers');
+  });
+  it('não duplica se o banco já tiver uma categoria Push Dagger', () => {
+    const comCategoria = [...itens, { id: 'x', categoria: 'Push Dagger', frase: null, capa: null, precoMin: null, precoMinModeloId: null, qtd: 1 }];
+    assert.equal(incluirPushDaggers(comCategoria, 'pd.png').filter((c) => /push.?dagger/i.test(c.categoria)).length, 1);
   });
 });

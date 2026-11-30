@@ -53,6 +53,27 @@ export function montarCategoriasSeletor(
     .filter((c) => c.qtd > 0);
 }
 
+/**
+ * Card "Push Daggers" no seletor. As Push Daggers ficam fora da grade do catálogo
+ * (visivel_catalogo = false: são vendidas pelo configurador), então o card não depende dos
+ * modelos — o clique leva ao configurador /push-dagger-kaowz (ver onAbrir no CatalogoPublico).
+ * Entra logo depois de "Defesa" (ou no início). Se o banco ganhar uma categoria Push Dagger, não duplica.
+ */
+export function incluirPushDaggers(itens: CategoriaSeletorItem[], capa: string | null): CategoriaSeletorItem[] {
+  if (itens.some((c) => /push.?dagger/i.test(c.categoria))) return itens;
+  const item: CategoriaSeletorItem = {
+    id: 'push-daggers',
+    categoria: 'Push Daggers',
+    frase: null,
+    capa,
+    precoMin: null, // o seletor não mostra preço
+    precoMinModeloId: null,
+    qtd: 1, // não vem dos modelos; só precisa ser > 0
+  };
+  const iDefesa = itens.findIndex((c) => c.categoria === 'Defesa');
+  return [...itens.slice(0, iDefesa + 1), item, ...itens.slice(iDefesa + 1)];
+}
+
 /** Distância circular mais curta de i até ativo (negativa = à esquerda). */
 export function offsetCircular(i: number, ativo: number, total: number): number {
   if (total <= 0) return 0;

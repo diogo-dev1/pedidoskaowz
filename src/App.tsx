@@ -90,6 +90,9 @@ import KnivesAdmin from "./pages/KnivesAdmin";
 import Showroom from "./pages/Showroom";
 import Ofertas from "./pages/publico/Ofertas";
 import OfertasAdmin from "./pages/admin/OfertasAdmin";
+import LandingsAdmin from "./pages/admin/LandingsAdmin";
+import LandingEditor from "./pages/admin/LandingEditor";
+import LandingCategoria from "./pages/publico/LandingCategoria";
 import CampanhaOferta from "./pages/publico/CampanhaOferta";
 import CampanhasAdmin from "./pages/admin/CampanhasAdmin";
 import TabelaPrecosPushDagger from "./pages/publico/TabelaPrecosPushDagger";
@@ -110,6 +113,7 @@ const App = () => (
             <Route path="/descubra/resultado" element={<Resultado />} />
             <Route path="/vitrine" element={<Vitrine />} />
             <Route path="/churrasco" element={<Churrasco />} />
+            <Route path="/categoria/:slug" element={<LandingCategoria />} />
             <Route path="/kits-pater" element={<KitsPater />} />
             <Route path="/ofertas/:slug" element={<CampanhaOferta />} />
             <Route path="/ofertas" element={<Ofertas />} />
@@ -128,6 +132,8 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
+            <Route path="/admin/landings" element={<ProtectedRoute requireAdmin><Layout><LandingsAdmin /></Layout></ProtectedRoute>} />
+            <Route path="/admin/landings/:id" element={<ProtectedRoute requireAdmin><Layout><LandingEditor /></Layout></ProtectedRoute>} />
             <Route path="/montar" element={<Montar />} />
             <Route path="/arsenal/:token" element={<ArsenalPublico />} />
             <Route path="/install" element={<Install />} />

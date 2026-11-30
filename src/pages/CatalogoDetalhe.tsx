@@ -3,7 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, MessageCircle, Zap, TrendingUp } from 'lucide-react';
+import { ShieldCheck, Award, ArrowLeft, MessageCircle, Zap, TrendingUp } from 'lucide-react';
+import { CARD, BOTAO, BOTAO_COMPACTO, BOTAO_PRIMARIO, FaixaCard, TITULO_PRODUTO, APOIO } from '@/components/catalogo/estilo';
+import { ImagemSuave } from '@/components/catalogo/ImagemSuave';
+import { useMetadadosPagina } from '@/hooks/useMetadadosPagina';
+import { moeda } from '@/lib/campanhas';
+import { medidasModelo } from '@/lib/medidasLamina';
 import { toast } from 'sonner';
 import { useExchangeRate, type ExchangeMode } from '@/hooks/useExchangeRate';
 
@@ -16,7 +21,9 @@ const I18N = {
     backToCatalog: 'Voltar ao catálogo', readyDelivery: 'Pronta Entrega',
     salePrice: 'Preço de Venda', cost: 'Custo Revendedor', profit: 'Lucro',
     base: 'Preço', exchange: 'Câmbio', delivery: 'Entrega:', warranty: 'Garantia:',
-    lifetimeWarranty: 'Garantia Vitalícia', lifetimeSub: 'Qualidade que dura para sempre',
+    lifetimeWarranty: 'Garantia vitalícia',
+    certificate: 'Lâminas saem com certificado numerado em nome do dono',
+    directContact: 'Atendimento direto com a Kaowz pelo WhatsApp', lifetimeSub: 'Qualidade e manutenção de afiação',
     askWhatsapp: 'Consultar no WhatsApp',
     waMsg: (n: string, p: string) => `Olá! Gostaria de saber mais sobre:\n\n${n}\n${p}`,
     waMsgNoPrice: (n: string) => `Olá! Gostaria de saber mais sobre:\n\n${n}`,
@@ -26,7 +33,9 @@ const I18N = {
     backToCatalog: 'Back to catalog', readyDelivery: 'In Stock',
     salePrice: 'Sale Price', cost: 'Reseller Cost', profit: 'Profit',
     base: 'Price', exchange: 'Exchange', delivery: 'Delivery:', warranty: 'Warranty:',
-    lifetimeWarranty: 'Lifetime Warranty', lifetimeSub: 'Quality that lasts forever',
+    lifetimeWarranty: 'Lifetime warranty',
+    certificate: 'Blades ship with a numbered certificate in the owner’s name',
+    directContact: 'You talk directly to Kaowz on WhatsApp', lifetimeSub: 'Quality and sharpening maintenance',
     askWhatsapp: 'Ask on WhatsApp',
     waMsg: (n: string, p: string) => `Hello! I would like to know more about:\n\n${n}\n${p}`,
     waMsgNoPrice: (n: string) => `Hello! I would like to know more about:\n\n${n}`,
@@ -75,6 +84,8 @@ function convertPlainToHtml(text: string): string {
 }
 
 interface Modelo {
+  comprimento_total?: number | null;
+  area_util_corte?: number | null;
   id: string;
   nome_modelo: string;
   preco_base: number;
@@ -101,6 +112,8 @@ interface CatalogoDetalheProps {
 }
 
 interface Modelo {
+  comprimento_total?: number | null;
+  area_util_corte?: number | null;
   id: string;
   nome_modelo: string;
   nome_modelo_en?: string | null;
@@ -317,7 +330,7 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
       mensagem = exibirPrecos ? t.waMsg(nome, priceStr) : t.waMsgNoPrice(nome);
     } else {
       mensagem = exibirPrecos
-        ? `Olá! Gostaria de saber mais sobre:\n\n${nome}\nR$ ${modelo.preco_base.toFixed(2)}`
+        ? `Olá! Gostaria de saber mais sobre:\n\n${nome}\n${moeda(modelo.preco_base)}`
         : `Olá! Gostaria de saber mais sobre:\n\n${nome}`;
     }
     if (imagemPrincipal) mensagem += `\n\n${imagemPrincipal}`;
@@ -342,6 +355,14 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
     return urls;
   }, [modelo, midias]);
 
+  const nomeAba = modelo && (isInternacional ? (modelo.nome_modelo_en || modelo.nome_modelo) : modelo.nome_modelo);
+  useMetadadosPagina(
+    nomeAba ? `${nomeAba} | Kaowz` : isInternacional ? 'Catalog | Kaowz' : 'Catálogo | Kaowz',
+    isInternacional
+      ? 'Kaowz handcrafted blades. Browse the catalog and request a quote on WhatsApp.'
+      : 'Lâminas artesanais Kaowz. Veja o catálogo e peça seu orçamento pelo WhatsApp.',
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
@@ -355,7 +376,7 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
         <div className="text-center">
           <p className="text-zinc-400 mb-4">{t.notFound}</p>
-          <Button onClick={() => navigate(-1)} className="bg-accent hover:bg-accent/90">
+          <Button onClick={() => navigate(-1)} className={`${BOTAO} ${BOTAO_PRIMARIO} px-6`}>
             {t.backToCatalog}
           </Button>
         </div>
@@ -372,13 +393,13 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
       : null);
 
   return (
-    <div className="min-h-screen bg-zinc-900 overflow-x-hidden">
+    <div className="catalogo-publico min-h-screen overflow-x-hidden bg-zinc-900">
       {/* Header minimal */}
-      <header className="sticky top-0 z-50 bg-zinc-900/80 backdrop-blur-md border-b border-zinc-800/50">
-        <div className="max-w-5xl mx-auto px-4 py-3">
+      <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-900">
+        <div className="max-w-5xl mx-auto px-3.5 py-1.5">
           <button
             onClick={() => navigate(isInternacional ? '/catalogo-internacional' : isRevendedor ? '/catalogo-revendedor' : -1 as any)}
-            className="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-1.5"
+            className="-ml-2 flex h-11 items-center gap-1.5 rounded-xl px-2 text-sm text-zinc-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ArrowLeft className="h-4 w-4" />
             {isInternacional ? t.back : isRevendedor ? 'Catálogo Revendedor' : 'Catálogo'}
@@ -386,19 +407,22 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-4 py-8">
+      <div className={`max-w-5xl mx-auto px-3.5 py-4 md:py-8 ${!isRevendedor || isInternacional ? 'pb-28 md:pb-8' : ''}`}>
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {/* Mídia */}
-          <div className="space-y-3 min-w-0">
+          <div className="catalogo-entrada space-y-3 min-w-0">
             {videoUrl && (
-              <div className="rounded-2xl overflow-hidden aspect-[3/4] max-h-[75vh] bg-zinc-950">
-                <video src={videoUrl} autoPlay loop muted playsInline className="w-full h-full object-contain" />
+              <div className={`${CARD} aspect-[3/4] max-h-[75vh] !bg-zinc-950`}>
+                <FaixaCard />
+                <video src={videoUrl} autoPlay loop muted playsInline className="catalogo-fade h-full w-full object-contain" />
               </div>
             )}
 
             {imagensDisponiveis.length > 0 && (
-              <div className="rounded-2xl overflow-hidden aspect-[3/4] max-h-[75vh] bg-zinc-950">
-                <img
+              <div className={`${CARD} aspect-[3/4] max-h-[75vh] !bg-zinc-950`}>
+                <FaixaCard />
+                <ImagemSuave
+                  key={imagensDisponiveis[imagemAtual]}
                   src={imagensDisponiveis[imagemAtual]}
                   alt={modelo.nome_modelo}
                   className="w-full h-full object-contain"
@@ -407,12 +431,15 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
             )}
 
             {imagensDisponiveis.length > 1 && (
-              <div className="flex gap-2 py-1 overflow-x-auto justify-center scrollbar-none">
+              <div className="flex gap-2 overflow-x-auto py-1 scrollbar-none [&>:first-child]:ml-auto [&>:last-child]:mr-auto">
                 {imagensDisponiveis.map((img, idx) => (
                   <button
                     key={idx}
+                    type="button"
+                    aria-label={`${isInternacional ? 'Photo' : 'Foto'} ${idx + 1}`}
+                    aria-current={idx === imagemAtual}
                     onClick={() => setImagemAtual(idx)}
-                    className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                    className={`flex-shrink-0 w-16 h-16 focus-visible:outline-none focus-visible:border-accent focus-visible:opacity-100 rounded-[10px] overflow-hidden border-2 transition-[transform,border-color,opacity] duration-150 ease-out active:scale-95 motion-reduce:active:scale-100 ${
                       idx === imagemAtual
                         ? 'border-accent opacity-100'
                         : 'border-transparent opacity-50 hover:opacity-80'
@@ -426,7 +453,7 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
           </div>
 
           {/* Info */}
-          <div className="space-y-5 min-w-0">
+          <div className="catalogo-fade space-y-5 min-w-0">
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2">
               {modelo.pronta_entrega && (
@@ -436,19 +463,24 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
                 </span>
               )}
               {modelo.categorias?.map((cat: string) => (
-                <span key={cat} className="text-xs text-zinc-500">{isInternacional ? trCategoria(cat, lang) : cat}</span>
+                <span key={cat} className="text-xs text-zinc-400">{isInternacional ? trCategoria(cat, lang) : cat}</span>
               ))}
             </div>
 
             {/* Nome */}
-            <h1 className="text-2xl md:text-3xl font-semibold text-white tracking-tight leading-tight break-words">
+            <h1 className={TITULO_PRODUTO}>
               {nomeExibido}
             </h1>
+            {medidasModelo(modelo, isInternacional ? 'en' : 'pt') && (
+              <p className="!mt-2 text-sm tabular-nums text-zinc-400">
+                {medidasModelo(modelo, isInternacional ? 'en' : 'pt')}
+              </p>
+            )}
 
             {/* Preço */}
             {isInternacional ? (exibirPrecos && (
               <div className="space-y-1">
-                <p className="text-2xl font-semibold text-accent">
+                <p className="text-[28px] font-bold tabular-nums text-accent">
                   {formatPrecoIntl(modelo.preco_base)}
                 </p>
               </div>
@@ -459,22 +491,22 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
               return (
                 <div className="space-y-2">
                   <div>
-                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Preço de Venda</p>
-                    <p className="text-2xl font-black text-accent">
-                      R$ {modelo.preco_base.toFixed(2)}
+                    <p className="text-xs text-zinc-400">Preço de Venda</p>
+                    <p className="text-[28px] font-bold tabular-nums text-accent">
+                      {moeda(modelo.preco_base)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Custo Revendedor</p>
-                    <p className="text-lg font-bold text-zinc-200">
-                      R$ {precoRevenda.toFixed(2)}
+                    <p className="text-xs text-zinc-400">Custo Revendedor</p>
+                    <p className="text-lg font-bold tabular-nums text-zinc-200">
+                      {moeda(precoRevenda)}
                     </p>
                   </div>
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
-                    <p className="text-[10px] text-emerald-400/70 uppercase tracking-wider">Lucro</p>
+                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-[10px] px-4 py-2.5">
+                    <p className="text-xs text-emerald-400">Lucro</p>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-lg font-black text-emerald-400">
-                        R$ {lucro.toFixed(2)}
+                      <p className="text-lg font-bold tabular-nums text-emerald-400">
+                        {moeda(lucro)}
                       </p>
                       <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 text-xs font-bold">
                         {margem.toFixed(0)}%
@@ -485,12 +517,12 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
               );
             })() : exibirPrecos && (
               <div className="space-y-1">
-                <p className="text-2xl font-semibold text-white">
-                  R$ {modelo.preco_base.toFixed(2)}
+                <p className="text-[28px] font-bold tabular-nums text-white">
+                  {moeda(modelo.preco_base)}
                 </p>
                 {exibirFormasPagamento && (
-                  <p className="text-sm text-zinc-500">
-                    {textoParcelamento} · <span className="text-accent">R$ {(modelo.preco_base * (1 - descontoPix / 100)).toFixed(2)} {textoPix}</span>
+                  <p className="text-sm text-zinc-400">
+                    {textoParcelamento} · <span className="text-accent">{moeda(modelo.preco_base * (1 - descontoPix / 100))} {textoPix}</span>
                   </p>
                 )}
               </div>
@@ -498,34 +530,43 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
 
             {/* WhatsApp */}
             {(!isRevendedor || isInternacional) && (
-              <Button
-                size="lg"
-                className="w-full bg-accent hover:bg-accent/90 text-white rounded-xl h-12"
-                onClick={enviarWhatsApp}
-              >
-                <MessageCircle className="h-5 w-5 mr-2" />
-                {t.askWhatsapp}
-              </Button>
+              <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-900 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:static md:border-0 md:bg-transparent md:p-0">
+                <Button
+                  size="lg"
+                  className={`${BOTAO} ${BOTAO_PRIMARIO} w-full`}
+                  onClick={enviarWhatsApp}
+                >
+                  <MessageCircle className="h-5 w-5 mr-2" />
+                  {t.askWhatsapp}
+                </Button>
+              </div>
             )}
 
-            {/* Garantia destaque */}
-            {modelo.garantia && /vital[ií]cia/i.test(modelo.garantia) ? (
-              <div className="flex items-center gap-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
-                <span className="text-emerald-400 text-base">🛡️</span>
-                <div>
-                  <p className="text-emerald-400 text-xs font-semibold tracking-wide uppercase">{t.lifetimeWarranty}</p>
-                  <p className="text-zinc-500 text-[11px]">{t.lifetimeSub}</p>
-                </div>
-              </div>
-            ) : modelo.garantia ? (
-              <div className="flex gap-4 text-xs text-zinc-500 pt-1">
-                <span>{t.warranty} {modelo.garantia}</span>
-              </div>
-            ) : null}
+            {/* O que acompanha a compra */}
+            <ul className="space-y-2.5 text-sm text-zinc-300">
+              <li className="flex gap-2.5">
+                <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                {modelo.garantia && !/vital[ií]cia/i.test(modelo.garantia) ? (
+                  <span>{t.warranty} {modelo.garantia}</span>
+                ) : (
+                  <span><strong className="font-semibold text-white">{t.lifetimeWarranty}</strong> · {t.lifetimeSub}</span>
+                )}
+              </li>
+              <li className="flex gap-2.5">
+                <Award aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                {t.certificate}
+              </li>
+              {(!isRevendedor || isInternacional) && (
+                <li className="flex gap-2.5">
+                  <MessageCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                  {t.directContact}
+                </li>
+              )}
+            </ul>
 
             {/* Prazo entrega */}
             {modelo.prazo_entrega && (
-              <p className="text-xs text-zinc-500">{t.delivery} {modelo.prazo_entrega}</p>
+              <p className={APOIO}>{t.delivery} {modelo.prazo_entrega}</p>
             )}
 
             {/* Separador */}
@@ -535,12 +576,12 @@ export default function CatalogoDetalhe({ isRevendedor = false, isInternacional 
             {descriptionHtml ? (
               <div>
                 <div
-                  className="shopify-description max-w-none text-zinc-400 text-[14px] leading-7 break-words"
+                  className="catalogo-descricao shopify-description break-words leading-7 text-zinc-400"
                   dangerouslySetInnerHTML={{ __html: descriptionHtml }}
                 />
               </div>
             ) : modelo.apresentacao_venda ? (
-              <p className="text-zinc-400 text-sm leading-relaxed whitespace-pre-line break-words">
+              <p className="max-w-[65ch] whitespace-pre-line break-words text-[15px] leading-7 text-zinc-400 [text-wrap:pretty]">
                 {modelo.apresentacao_venda}
               </p>
             ) : null}
