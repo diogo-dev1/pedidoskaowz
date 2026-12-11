@@ -5,7 +5,7 @@ import { ACO_KEYS, EMPUNHADURA_KEYS, FINISH_KEYS, SIZE_LIST, type KitConfig, typ
 /** Push Dagger montada no configurador e linha SLS. */
 export const PRAZO_PUSH_DAGGER = 15;
 /** Demais lâminas Kaowz, feitas sob encomenda. */
-export const PRAZO_SOB_ENCOMENDA = 65;
+export const PRAZO_SOB_ENCOMENDA = 95;
 
 export const LINK_CONFIGURADOR = '/push-dagger-kaowz';
 export const LINK_SLS = '/ofertas/push-dagger-sls';

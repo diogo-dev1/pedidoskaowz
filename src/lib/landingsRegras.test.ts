@@ -155,7 +155,7 @@ test('slug', () => {
 test('prazo e garantia do comparativo', () => {
   assert.equal(prazoTexto(modelo({ pronta_entrega: true, prazo_entrega: '65 dias úteis' })), 'Pronta entrega');
   assert.equal(prazoTexto(modelo({ prazo_entrega: ' 40 dias úteis ' })), '40 dias úteis');
-  assert.equal(prazoTexto(modelo()), 'Até 65 dias úteis');
+  assert.equal(prazoTexto(modelo()), 'Até 95 dias úteis');
   assert.equal(garantiaTexto(modelo({ garantia: 'Vitalicia' })), 'Vitalicia');
   assert.equal(garantiaTexto(modelo({ garantia: '  ' })), 'Vitalícia');
 });

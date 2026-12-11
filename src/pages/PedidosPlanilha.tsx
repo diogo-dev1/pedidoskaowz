@@ -38,7 +38,7 @@ export const COLUNAS = [
 /* ═════════════ helpers ═════════════ */
 
 /** Data equivalente a N dias ÚTEIS (seg–sex) a partir de hoje, em YYYY-MM-DD. */
-export function prazoDiasUteis(dias = 65, base = new Date()): string {
+export function prazoDiasUteis(dias = 95, base = new Date()): string {
   const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
   let restantes = dias;
   while (restantes > 0) {
@@ -169,7 +169,7 @@ export default function PedidosPlanilha() {
   const queryClient = useQueryClient();
   const [dias, setDias] = useState<7 | 30 | 90 | 180>(30);
   const [mostrarTodos, setMostrarTodos] = useState(false);
-  const [prazo, setPrazo] = useState(() => prazoDiasUteis(65));
+  const [prazo, setPrazo] = useState(() => prazoDiasUteis(95));
   const [aberto, setAberto] = useState<string | null>(null);
   const [termo, setTermoState] = useState(() => {
     try { return localStorage.getItem(TERMO_KEY) ?? ''; } catch { return ''; }
@@ -309,7 +309,7 @@ export default function PedidosPlanilha() {
           <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Prazo</Label>
           <Input type="date" value={prazo} onChange={(e) => setPrazo(e.target.value)} className="h-9" />
           <div className="flex flex-wrap gap-1">
-            {[15, 30, 65].map((d) => (
+            {[15, 30, 95].map((d) => (
               <Button key={d} type="button" size="sm" variant={prazo === prazoDiasUteis(d) ? 'secondary' : 'outline'}
                 className="h-7 px-2 text-[11px]" onClick={() => setPrazo(prazoDiasUteis(d))}>
                 {d} dias úteis

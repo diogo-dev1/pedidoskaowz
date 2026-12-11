@@ -331,8 +331,8 @@ export function comparativo<T extends { nivel: NivelLanding; ordem: number }>(la
 
 /* ─────────── Comparativo ─────────── */
 
-/** Prazo padrão de produção (CLAUDE.md: +65 dias úteis da confirmação). */
-export const PRAZO_PADRAO = 'Até 65 dias úteis';
+/** Prazo padrão de produção (CLAUDE.md: +95 dias úteis da confirmação). */
+export const PRAZO_PADRAO = 'Até 95 dias úteis';
 /** Garantia da linha toda (rodapé público e faixa da /ofertas). */
 export const GARANTIA_PADRAO = 'Vitalícia';
 

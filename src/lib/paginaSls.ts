@@ -57,7 +57,7 @@ export interface ConteudoSls {
 /** Marcadores aceitos nos textos: {prazo} {prazo_encomenda} {parcelamento} */
 export const PADRAO_SLS: ConteudoSls = {
   prazoSls: 15,
-  prazoSobEncomenda: 65,
+  prazoSobEncomenda: 95,
   heroTitulo: 'A Push Dagger que fica pronta em',
   heroTexto: 'Lâmina em aço sueco usinada em CNC e empunhadura em Nylon 12 sinterizada a laser. Uma nova linha de fabricação Kaowz.',
   videos: [],
@@ -100,7 +100,7 @@ export function mesclarConteudoSls(salvo: unknown): ConteudoSls {
   }
   // Retire legacy campaign promises even when an older editor configuration was saved.
   out.prazoSls = 15;
-  out.prazoSobEncomenda = 65;
+  out.prazoSobEncomenda = 95;
   out.blocos = normalizarBlocosSls(s.blocos);
   out.imagens = {};
   if (s.imagens && typeof s.imagens === 'object') {

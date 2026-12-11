@@ -2,7 +2,7 @@
 // (o front e as funções do servidor precisam classificar e calcular prazos igual).
 
 export const PRAZO_PADRAO_PRONTA = 5;
-export const PRAZO_PADRAO_ENCOMENDA = 65;
+export const PRAZO_PADRAO_ENCOMENDA = 95;
 export const TZ_BR = 'America/Sao_Paulo';
 
 export interface AtributoPE { key?: string; name?: string; value?: string }

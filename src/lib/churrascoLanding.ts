@@ -28,7 +28,7 @@ export const CHURRASCO = {
   ],
   confianca: 'Feita à mão · Garantia Kaowz · Até 10x sem juros',
   parcelasSemJuros: 10,
-  prazoPadrao: '65 dias úteis',
+  prazoPadrao: '95 dias úteis',
   fechamento: 'Monte a sua mesa.',
   mensagem: 'Olá! Vi a linha de churrasco da Kaowz e tenho interesse na ',
   mensagemMesa: 'Olá! Vi a linha de churrasco da Kaowz e quero montar a minha',

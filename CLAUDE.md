@@ -42,7 +42,7 @@ O vendedor clica "Confirmar Pedido" → uma edge function distribui automaticame
 
 ### Pedidos
 - Número do pedido: `KWZ-AAAA-XXXX` — ex: KWZ-2026-1502 — sequencial por ano
-- Prazo padrão: **+65 dias úteis** da confirmação (pular sábado e domingo)
+- Prazo padrão: **+95 dias úteis** da confirmação (pular sábado e domingo)
 - Um pedido pode ter **múltiplas lâminas** (pedido_itens)
 - Status: `aguardando_triagem` → `aprovado` → `em_producao` → `pronto` → `em_expedicao` → `entregue`
 
@@ -451,7 +451,7 @@ Plano e decisões em `PLANO_LANDINGS_CATEGORIA.md`.
 - texto = texto da categoria → `porque_texto` → `apresentacao_venda` sem HTML e sem o rótulo "Descrição do produto"
 - preço = override → padrão do nível (`mostrar` · `a_partir` · `consulta`)
 - CTA = override → padrão do nível: `detalhes` (URL da loja ou `/catalogo/:id`) · `montar` (`/montar?modelo=`) · `vendedor` (WhatsApp)
-- comparativo sem cadastro: prazo "Até 65 dias úteis" (ou "Pronta entrega") e garantia "Vitalícia"
+- comparativo sem cadastro: prazo "Até 95 dias úteis" (ou "Pronta entrega") e garantia "Vitalícia"
 
 **Código:** dados em `src/lib/landings.ts`; página em `src/pages/publico/LandingCategoria.tsx` e
 `src/components/publico/landing/`; admin em `src/pages/admin/Landing*.tsx` e `src/components/admin/landings/`.

@@ -46,7 +46,7 @@ export async function salvarNoBanco(supabase: any, payload: any) {
   if (numError) throw new Error(`Erro ao gerar número: ${numError.message}`);
   const numeroPedido = numData;
 
-  // Calcular prazo — usa prazo informado ou calcula +65 dias úteis
+  // Calcular prazo — usa prazo informado ou calcula +95 dias úteis
   let prazoEntrega = null;
   if (prazo && prazo !== '-') {
     // Converte DD/MM/YYYY para YYYY-MM-DD
@@ -56,7 +56,7 @@ export async function salvarNoBanco(supabase: any, payload: any) {
     }
   }
   if (!prazoEntrega) {
-    const { data: prazoData } = await supabase.rpc('calcular_prazo_uteis', { dias: 65 });
+    const { data: prazoData } = await supabase.rpc('calcular_prazo_uteis', { dias: 95 });
     prazoEntrega = prazoData;
   }
 

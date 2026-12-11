@@ -36,7 +36,7 @@ Sucesso = o pedido é digitado uma vez só, chega a todos os destinos e pode ser
 
 O que a Kaowz pode dizer e um concorrente não pode dizer com verdade (os quatro valem juntos):
 
-1. **Sob encomenda.** Cada lâmina é feita para aquele cliente: aço, acabamento, empunhadura, bainha, cor e gravação a laser escolhidos por ele. Prazo padrão de 65 dias úteis.
+1. **Sob encomenda.** Cada lâmina é feita para aquele cliente: aço, acabamento, empunhadura, bainha, cor e gravação a laser escolhidos por ele. Prazo padrão de 95 dias úteis.
 2. **Certificado numerado.** Cada lâmina sai com certificado de autenticidade, numerado em sequência e com o nome do dono.
 3. **Dados técnicos reais.** A escolha se apoia em números de verdade (ex.: Sandvik 14C28N 60 HRC, Inox AISI 420 58 HRC, Tactical em Cerakote), não em adjetivos.
 4. **Atendimento direto.** Venda pessoal por WhatsApp/Instagram com vendedor dedicado, orçamento e parcelamento sob medida.
