@@ -202,7 +202,7 @@ export function entregaDaEntrada(e: PedidoEntry) {
   const catalogo = e.kind === 'catalogo' || (e.kind === 'faca' && !!e.faca.origem);
   const auto = classificarItemPE(vendor);
   const pronta = typeof cfg.prontaEntrega === 'boolean' ? cfg.prontaEntrega : catalogo ? auto.pronta : null;
-  return { pronta, prazo: cfg.prazoEntrega ?? (catalogo && pronta === auto.pronta ? auto.prazo : pronta ? 5 : 65), catalogo };
+  return { pronta, prazo: cfg.prazoEntrega ?? (catalogo && pronta === auto.pronta ? auto.prazo : pronta ? 5 : 95), catalogo };
 }
 
 export function atualizarEntrega(e: PedidoEntry, patch: EntregaCfg): PedidoEntry {

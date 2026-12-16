@@ -73,7 +73,7 @@ function EntregaItem({ entry, onChange }: { entry: PedidoEntry; onChange: (patch
       <Button type="button" variant={pe.pronta === true ? 'default' : 'outline'} aria-pressed={pe.pronta === true}
         onClick={() => onChange({ prontaEntrega: true, prazoEntrega: pe.pronta ? pe.prazo : 5 })}>Sim</Button>
       <Button type="button" variant={pe.pronta === false ? 'default' : 'outline'} aria-pressed={pe.pronta === false}
-        onClick={() => onChange({ prontaEntrega: false, prazoEntrega: 65 })}>Não</Button>
+        onClick={() => onChange({ prontaEntrega: false, prazoEntrega: 95 })}>Não</Button>
     </div>
     {pe.catalogo && <p className="text-xs text-muted-foreground">Definido pelo cadastro do produto — altere só se este item for diferente</p>}
     {pe.pronta === true && <div className="space-y-1">
