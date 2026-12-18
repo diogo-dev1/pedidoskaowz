@@ -88,7 +88,7 @@ export const LASER_PRECO = 30;
 export const LASER_PRECO_DORSO = 15;
 export const LASER_PRECO_LOGO = 75;
 /** Opções de embalagem (campo INTERNO — nunca exposto ao cliente). */
-export const EMBALAGENS = ['Comum', 'Patola Padrão', 'Patola KIT'] as const;
+export const EMBALAGENS = ['Comum - Papel Paraná', 'Patola - 010', 'Patola - 009', 'Patola - 012', 'Patola - 39/1 (Case Churrasco)', 'Patola - 950 (Maleta Gigante)'] as const;
 
 
 /** Produto da vitrine Shopify que serviu de base para uma faca configurável.
