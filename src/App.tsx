@@ -58,6 +58,7 @@ import ParcelamentoPublico from "./pages/ParcelamentoPublico";
 import MonteSeuKitLaminas from "./pages/MonteSeuKitLaminas";
 import MonteSeuKitLaminasAdmin from "./pages/admin/MonteSeuKitLaminasAdmin";
 import Inventory from "./pages/Inventory";
+import NexusUmbra from "./pages/publico/NexusUmbra";
 import EstoqueFeira from "./pages/EstoqueFeira";
 
 import CheckoutsAbandonados from "./pages/CheckoutsAbandonados";
@@ -121,6 +122,7 @@ const App = () => (
             <Route path="/tabela-push-dagger" element={<TabelaPrecosPushDagger />} />
             <Route path="/push-daggers" element={<PushDaggerLanding />} />
             <Route path="/sls" element={<PushDaggerSlsVendas />} />
+            <Route path="/nexus-umbra" element={<NexusUmbra />} />
             <Route path="/admin/pagina-sls" element={<ProtectedRoute requireAdmin><Layout><PaginaSlsAdmin /></Layout></ProtectedRoute>} />
             <Route
               path="/admin/ofertas"
