@@ -328,7 +328,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;pa
  </div></div></div></section>
 <section class="sec"><div class="gar"><h2>Garantia vitalícia</h2><p class="ap">Cobre a qualidade da faca e a manutenção de afiação, como em todas as lâminas Kaowz.</p></div></section>
 <section class="sec" id="faq"><div class="faq" style="max-width:768px"><h2>Perguntas frequentes</h2>
- <details name="faq"><summary>O que vem no kit?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>A Nexus e a Umbra, cada uma com a sua bainha em Kydex. A maleta Patola MP0010, no valor de R$&nbsp;150,00, e a Challenge Coin Kaowz vão de presente.</p></details>
+ <details name="faq"><summary>O que vem no kit?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>A Nexus e a Umbra, cada uma com a sua bainha em Kydex. A maleta Patola MP0010, no valor de R$&nbsp;150,00, vai de presente.</p></details>
  <details name="faq"><summary>A faca vem com bainha?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Sim. Toda lâmina acompanha uma bainha em Kydex, moldada nela. Você escolhe entre a velada, que fica rente ao corpo, e a multifuncional, para o sistema modular.</p></details>
  <details name="faq"><summary>Qual das duas eu escolho?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>O aço, o acabamento e a empunhadura são os mesmos. A Nexus prende no dedo e fica com você mesmo com a mão aberta. A Umbra trava o mindinho na hora de puxar e é mais rápida de pegar e soltar.</p></details>
  <details name="faq"><summary>Como faço o pedido?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Escolha a sua opção e toque no botão verde. A mensagem já vai pronta para o nosso WhatsApp, e a equipe confirma os dados e envia o link de pagamento.</p></details>
@@ -363,7 +363,7 @@ addEventListener('resize',remede);new ResizeObserver(remede).observe(document.bo
 const CK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>';
 const FONE='5528999025695'; // mesmo número da página /sls
 const ops={
- kit:[2500,'o Umbra Nexus Collector Kit (as duas facas, com a maleta Patola e a Challenge Coin de presente)','Garantir meu kit',[['Nexus','R$ 1.250,00','n'],['Umbra','R$ 1.250,00','u'],['Maleta Patola MP0010','<s>R$ 150,00</s> <b>presente</b>'],['Challenge Coin Kaowz','<b>presente</b>'],['Garantia vitalícia','inclusa']],'De <s>R$ 2.650,00</s> por'],
+ kit:[2500,'o Umbra Nexus Collector Kit (as duas facas, com a maleta Patola de presente)','Garantir meu kit',[['Nexus','R$ 1.250,00','n'],['Umbra','R$ 1.250,00','u'],['Maleta Patola MP0010','<s>R$ 150,00</s> <b>presente</b>'],['Garantia vitalícia','inclusa']],'De <s>R$ 2.650,00</s> por'],
  anel:[1250,'a Nexus','Garantir minha Nexus',[['Nexus','R$ 1.250,00','n'],['Case Patola MP 00010','inclusa'],['Garantia vitalícia','inclusa']],''],
  gancho:[1250,'a Umbra','Garantir minha Umbra',[['Umbra','R$ 1.250,00','u'],['Case Patola MP 00010','inclusa'],['Garantia vitalícia','inclusa']],'']};
 const br=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2});
@@ -378,7 +378,7 @@ const pick=()=>{const v=$('input[name=v]:checked').value,[n,t,b,l,d]=ops[v];
 const cfgUp=()=>{for(const k of['n','u']){const i=$(k==='n'?'#cfN':'#cfU'),s=`/nexus-umbra/cf-${k}${bainha[k]}.webp`,F=k==='n'?'Nexus':'Umbra';if(!i.src.endsWith(s)){i.classList.add('troca');setTimeout(()=>{i.src=s;i.alt=`${F} na bainha ${TB[bainha[k]]}`;i.decode?.().catch(()=>{}).finally(()=>i.classList.remove('troca'))},140)}{const sp=$(`.leg [data-k=${k}] span`),tx=TB[bainha[k]][0].toUpperCase()+TB[bainha[k]].slice(1);if(sp.textContent!==tx){sp.textContent=tx;sp.classList.add('novo');setTimeout(()=>sp.classList.remove('novo'),900)}}}};
 const modo=m=>{$('#view').dataset.m=m;document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))};
 const pedido=()=>{cfgUp();const v=$('input[name=v]:checked').value,[n]=ops[v],p=`por ${br(n)} ou ${br(n*.95)} no Pix. [página Umbra e Nexus]`;
- $('#cta').href=zap(v==='kit'?`Olá! Quero o Umbra Nexus Collector Kit, com a maleta Patola e a Challenge Coin de presente, ${p}
+ $('#cta').href=zap(v==='kit'?`Olá! Quero o Umbra Nexus Collector Kit, com a maleta Patola de presente, ${p}
 
 Bainhas em Kydex:
 Nexus: ${TB[bainha.n]}
