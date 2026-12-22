@@ -19,9 +19,9 @@ export default defineConfig(({ mode }) => ({
       devOptions: { enabled: false },
       includeAssets: ["favicon.jpg", "apple-touch-icon.jpg", "mask-icon.svg"],
       manifest: {
-        name: "Kaowz Blade Builder",
+        name: "Kaowz Cutelaria",
         short_name: "Kaowz",
-        description: "Simulador de preços para facas personalizadas",
+        description: "Kaowz Cutelaria",
         theme_color: "#000000",
         background_color: "#ffffff",
         display: "standalone",
