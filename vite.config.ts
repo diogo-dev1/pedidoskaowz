@@ -46,6 +46,8 @@ export default defineConfig(({ mode }) => ({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         importScripts: ["push-sw.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
+        // Página de lançamento estática: fica fora do cache offline do app
+        globIgnores: ["**/nexus-umbra/**"],
         navigateFallbackDenylist: [/^\/auth/, /^\/~oauth/, /^\/ofertas/, /^\/catalogo/, /^\/catalogo-revendedor/, /^\/catalogo-internacional/, /^\/vitrine/, /^\/descubra/, /^\/p\//, /^\/showroom/, /^\/nexus-umbra/],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
