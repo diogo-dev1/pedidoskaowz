@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsHeaders } from 'npm:@supabase/supabase-js@2.120.1/cors';
 import { z } from 'npm:zod@3';
 import { authenticatedRequest, cronRequest } from '../_shared/auth.ts';
 import { shopifySheetStatus, netShopifyValue, paymentDate, shopifyMarker, sheetPaymentCellEqual, type PaymentTransaction } from '../_shared/salesPayment.ts';
@@ -318,7 +318,7 @@ Deno.serve(async (req) => {
       let pages = 0;
       while (next) {
         if (++pages > 100) throw new Error('Intervalo excede o limite seguro; reduza o período');
-        const res = await fetch(next, { headers: shopifyHeaders });
+        const res: Response = await fetch(next, { headers: shopifyHeaders });
         if (res.status === 429) { pages--; await new Promise(r => setTimeout(r, 2000)); continue; }
         if (!res.ok) throw new Error(`Shopify orders error [${res.status}]`);
         orders.push(...((await res.json()).orders || []));

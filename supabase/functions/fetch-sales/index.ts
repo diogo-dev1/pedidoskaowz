@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsHeaders } from 'npm:@supabase/supabase-js@2.120.1/cors';
 import { confirmedPayment, awaitingPayment } from '../_shared/salesPayment.ts';
 
 // Version for cache busting
