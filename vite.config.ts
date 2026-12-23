@@ -46,9 +46,9 @@ export default defineConfig(({ mode }) => ({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         importScripts: ["push-sw.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
-        // Página de lançamento estática: fica fora do cache offline do app
-        globIgnores: ["**/nexus-umbra/**"],
-        navigateFallbackDenylist: [/^\/auth/, /^\/~oauth/, /^\/ofertas/, /^\/catalogo/, /^\/catalogo-revendedor/, /^\/catalogo-internacional/, /^\/vitrine/, /^\/descubra/, /^\/p\//, /^\/showroom/, /^\/nexus-umbra/],
+        // Páginas de lançamento estáticas: ficam fora do cache offline do app
+        globIgnores: ["**/nexus-umbra/**", "**/picanheira-7/**"],
+        navigateFallbackDenylist: [/^\/auth/, /^\/~oauth/, /^\/ofertas/, /^\/catalogo/, /^\/catalogo-revendedor/, /^\/catalogo-internacional/, /^\/vitrine/, /^\/descubra/, /^\/p\//, /^\/showroom/, /^\/nexus-umbra/, /^\/picanheira-7/],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
