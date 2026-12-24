@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => ({
         importScripts: ["push-sw.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
         // Páginas de lançamento estáticas: ficam fora do cache offline do app
-        globIgnores: ["**/nexus-umbra/**", "**/picanheira-7/**"],
+        globIgnores: ["**/nexus-umbra/**", "**/picanheira-7/**", "**/p/kzr-reaper/**"],
         navigateFallbackDenylist: [/^\/auth/, /^\/~oauth/, /^\/ofertas/, /^\/catalogo/, /^\/catalogo-revendedor/, /^\/catalogo-internacional/, /^\/vitrine/, /^\/descubra/, /^\/p\//, /^\/showroom/, /^\/nexus-umbra/, /^\/picanheira-7/],
         cleanupOutdatedCaches: true,
         skipWaiting: true,

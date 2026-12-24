@@ -137,8 +137,8 @@ html{scrollbar-width:thin;scrollbar-color:#2c2c33 #050506}::-webkit-scrollbar{wi
 .msk{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}.msk.vi{clip-path:inset(0)}
 .msk>img,.msk .cfg,.msk .rig{scale:1.07;transition:scale 1.6s var(--ease),opacity var(--d2) var(--ease)}.msk.vi>img,.msk.vi .cfg,.msk.vi .rig{scale:1}
 /* 4: check desenhado */
-.js-rv .ic path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease) calc(var(--rd,0ms) + 300ms)}
-.js-rv .vi .ic path[pathLength],.js-rv .vi.ic path[pathLength]{stroke-dashoffset:0}
+.js-rv .ic path.ck{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease) calc(var(--rd,0ms) + 300ms)}
+.js-rv .vi .ic path.ck,.js-rv .vi.ic path.ck{stroke-dashoffset:0}
 #leva li:nth-child(2) .ic path{transition-delay:420ms}#leva li:nth-child(3) .ic path{transition-delay:540ms}#leva li:nth-child(4) .ic path{transition-delay:660ms}#leva li:nth-child(5) .ic path{transition-delay:780ms}
 /* 5: botão magnético (computador) */
 .mag{transition:translate .5s var(--ease)}
@@ -360,7 +360,7 @@ addEventListener('scroll',()=>{SY=scrollY},{passive:true,capture:true});
 const remede=()=>{SY=scrollY;ALT=innerHeight;LAR=innerWidth;TOT=document.documentElement.scrollHeight-ALT;aoMedir.forEach(f=>f())};
 addEventListener('resize',remede);new ResizeObserver(remede).observe(document.body);
 // ---------- escolha ----------
-const CK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>';
+const CK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="ck" pathLength="1" d="M20 6 9 17l-5-5"/></svg>';
 const FONE='5528999025695'; // mesmo número da página /sls
 const ops={
  kit:[2500,'o Umbra Nexus Collector Kit (as duas facas, com a maleta Patola de presente)','Garantir meu kit',[['Nexus','R$ 1.250,00','n'],['Umbra','R$ 1.250,00','u'],['Maleta Patola MP0010','<s>R$ 150,00</s> <b>presente</b>'],['Garantia vitalícia','inclusa']],'De <s>R$ 2.650,00</s> por'],

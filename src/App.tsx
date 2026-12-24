@@ -493,6 +493,7 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
+            <Route path="/p/kzr-reaper" element={<LancamentoEstatico slug="p/kzr-reaper" />} />
             <Route path="/p/:slug" element={<ParcelamentoPublico />} />
             <Route path="/monte-seu-kit" element={<MonteSeuKitLaminas />} />
             <Route path="/kit-urban-edc" element={<KitUrbanEdc />} />
