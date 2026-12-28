@@ -289,7 +289,17 @@ html{caret-color:var(--or);accent-color:var(--or);-webkit-tap-highlight-color:tr
 .levak{display:block;width:max-content;max-width:100%;margin:14px auto 0;padding:10px 0;color:var(--ink);font-size:16px;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--or)}
 @media(min-width:900px){.kg{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(48px,7vw,112px)}#kit>.kg{padding-block:clamp(32px,5svh,72px)}#kit h3{font-size:clamp(40px,3.6vw,62px)}.kti{grid-row:2}.kco{grid-row:3}.kfoto{grid-column:2;grid-row:1/-1;margin:0;width:auto;height:min(760px,calc(100svh - 120px));max-width:46vw}#kto{font-size:clamp(46px,4vw,60px)}#kcta{min-height:58px;font-size:18px}}
 @media(min-width:900px) and (max-height:820px){#kli{margin-top:14px}#kli li{padding:7px 0}#kto{margin-top:12px;font-size:46px;line-height:1.1}#kit .pay{margin-top:10px;padding-top:10px}#kcta{margin-top:14px;min-height:50px}}
+/* o nome: texto e a machadinha diante do próprio emblema */
+.cei picture{display:contents}.cei source{display:none}.ceif{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+#ceifador h3{margin-top:30px;font-size:min(32px,7.5vw);line-height:1.08;letter-spacing:-.035em;white-space:nowrap}#ceifador .kz{color:#8d8d96}#ceifador .ap{text-wrap:pretty}#ceifador h3+.ap{margin-top:18px}#ceifador .ap b{color:var(--ink);font-weight:600}
+#ceifador .lema{margin:26px 0;font:600 clamp(27px,7vw,34px)/1.16 Manrope,Arial,sans-serif;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+@media(min-width:900px){.cei{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(48px,7vw,112px);align-items:center}#ceifador>.cei{padding-block:clamp(32px,5svh,72px)}.ceif{width:auto;height:min(760px,calc(100svh - 120px));max-width:44vw}#ceifador h3{margin-top:0;font-size:clamp(28px,3.2vw,50px)}#ceifador .lema{margin:34px 0;font-size:clamp(30px,2.9vw,46px);max-width:17em}}
+@media(max-width:899px) and (max-height:500px) and (orientation:landscape){.ceif{width:auto;height:calc(100svh - 80px);margin-inline:auto}}
 </style>
+<section class="sec" id="ceifador" aria-labelledby="ceit"><div class="cei">
+ <picture><source media="(max-width:899px)" type="image/avif" srcset="/p/kzr-reaper/ceif-m.avif"><source media="(max-width:899px)" srcset="/p/kzr-reaper/ceif-m.webp"><source type="image/avif" srcset="/p/kzr-reaper/ceif.avif"><img class="ceif" src="/p/kzr-reaper/ceif.webp" alt="KZR-Reaper em pé diante de duas silhuetas cruzadas de machadinha, recortadas na espuma preta" width="1760" height="2200" loading="lazy" decoding="async"></picture>
+ <div><h3 id="ceit" role="heading" aria-level="2"><span class="kz">KZR-REAPER</span> <span class="o">|</span> O Ceifador</h3><p class="ap">A <b>KZR-Reaper</b> representa a robustez em sua essência. Uma machadinha que nasce da união entre engenharia, funcionalidade e uma identidade visual imponente.</p><p class="ap">Seu nome, Reaper, remete à figura do Ceifador, simbolizando força, determinação e imponência.</p><p class="ap lema">O vingador implacável para o pecador incorrigível!</p><p class="ap">Um projeto que amplia os horizontes da família KZR, trazendo uma nova categoria de ferramenta para o universo da Kaowz.</p></div>
+</div></section>
 <section class="sec" id="ficha"><div class="g2">
  <div><h2>Feita para situações extremas</h2><p class="ap">Uma só peça de aço, do fio ao fim do cabo.</p>
  <table><tr><th scope="row">Aço</th><td>Carbono SAE 1070</td></tr><tr><th scope="row">Dureza</th><td class="gv">58–59 HRC</td></tr><tr><th scope="row">Comprimento total</th><td class="gv">254,7 mm</td></tr><tr><th scope="row">Largura</th><td class="gv">140 mm</td></tr><tr><th scope="row">Espessura</th><td class="gv">9,53 mm</td></tr><tr><th scope="row">Empunhadura</th><td>Micarta Black, Dragon Scale</td></tr><tr><th scope="row">Acabamento</th><td>Tático, em Cerakote Armor Black</td></tr><tr><th scope="row">Bainha</th><td>Kydex, moldada na própria lâmina</td></tr></table></div>
@@ -668,7 +678,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('wheel',()=>{clearTimeout(tm);if(!ima)tm=setTimeout(ima1,220)},{passive:true})}
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const y=$(a.getAttribute('href')).offsetTop-head.offsetHeight+1;lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);wake()}));
  // o convite leva para a próxima cena do filme
- $('#role').addEventListener('click',()=>{const t=u2t(cur/sT),p=caps.map(c=>c[2]+.62).find(a=>a>t+.25),y=p?t2u(p)*sT:$('#ficha').offsetTop-52;lenis?lenis.scrollTo(y,{duration:1.5}):scrollTo({top:y,behavior:'smooth'});wake()});
+ $('#role').addEventListener('click',()=>{const t=u2t(cur/sT),p=caps.map(c=>c[2]+.62).find(a=>a>t+.25),y=p?t2u(p)*sT:$('#ceifador').offsetTop-52;lenis?lenis.scrollTo(y,{duration:1.5}):scrollTo({top:y,behavior:'smooth'});wake()});
  let w0=0;const fit=()=>{if(touch&&innerWidth===w0)return;w0=innerWidth;measure();cur=scrollY;tf=-1;draw()};
  addEventListener('resize',fit);addEventListener('load',()=>{measure();tf=-1;draw()});fit();
  // as imagens entram na GPU antes da primeira rolagem
